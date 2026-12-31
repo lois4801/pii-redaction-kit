@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-redaction-kit"
+version = "0.1.0"
+description = "Lightweight, zero-dependency pre-AI Personally Identifiable Information (PII) detection and masking."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jay Lois", email = "lois4801@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+pii-redaction-kit = "pii_redaction_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
