@@ -1,6 +1,12 @@
 """Lightweight pre-AI Personally Identifiable Information (PII) detection and masking."""
 
 from .engine import luhn_check, redact_text
+from .reporting import (
+    format_audit_json,
+    format_audit_markdown,
+    redact_batch,
+    summarize_audit,
+)
 from .schemas import (
     AuditSummary,
     DEFAULT_TOKENS,
@@ -22,6 +28,10 @@ __all__ = [
     "RedactionConfig",
     "RedactionMode",
     "RedactionResult",
+    "format_audit_json",
+    "format_audit_markdown",
     "luhn_check",
+    "redact_batch",
     "redact_text",
+    "summarize_audit",
 ]
