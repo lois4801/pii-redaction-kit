@@ -30,9 +30,9 @@ def test_redact_text_default_token_mode():
 
 
 def test_allowlist_domains_preserves_internal_support_email():
-    cfg = RedactionConfig(allowlist_domains=("lodeeka.com",))
-    res = redact_text("Send to support@lodeeka.com and cc client@external.org", cfg)
-    assert "support@lodeeka.com" in res.redacted_text
+    cfg = RedactionConfig(allowlist_domains=("acmecloud.com",))
+    res = redact_text("Send to support@acmecloud.com and cc client@external.org", cfg)
+    assert "support@acmecloud.com" in res.redacted_text
     assert "[EMAIL_REDACTED]" in res.redacted_text
     assert res.counts_by_category == {"EMAIL": 1}
 
